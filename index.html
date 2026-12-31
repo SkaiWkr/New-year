@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf5ef">
+<title>Somehow, it's still you.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf5ef;--blush:#f0dfda;--rose:#ad737c;--deep:#65494d;--muted:#907c7b;--line:#e7d8d1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--deep);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+button{font:inherit}.music{position:fixed;z-index:30;right:18px;top:17px;border:1px solid #d9c5c0;background:#fbf5efdf;color:var(--deep);border-radius:99px;padding:10px 15px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(12px)}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 22px 70px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#f4e4df 0%,#fbf5ef 59%,#f6ece6 100%)}
+.orbit{position:absolute;width:min(78vw,690px);aspect-ratio:1;border:1px solid #c99fa044;border-radius:50%;box-shadow:0 0 0 30px #c99fa012,0 0 0 65px #c99fa00c}
+.hero:before{content:"";position:absolute;width:38vw;height:38vw;max-width:360px;max-height:360px;border-radius:50%;background:#e7c9c566;filter:blur(65px)}
+.hero-inner{position:relative;z-index:1;max-width:760px;animation:rise 1.2s ease both}
+.eyebrow,.kicker{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose)}
+.eyebrow{margin-bottom:29px}h1,h2,.serif{font-family:"Playfair Display",serif;font-weight:500}
+h1{font-size:clamp(3.2rem,10vw,7.8rem);line-height:.94;letter-spacing:-.06em;margin:0;color:var(--deep)}h1 em,h2 em,.final em{color:var(--rose);font-weight:500}
+.hero p{max-width:410px;margin:27px auto 34px;color:var(--muted);font-size:13px;line-height:1.9}
+.cta{display:inline-flex;align-items:center;gap:13px;color:var(--rose);text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #c99da0;padding:0 0 9px}
+.cta span{font-size:16px;animation:bob 1.8s infinite}
+section{padding:105px 22px}.wrap{max-width:1050px;margin:auto}.intro{max-width:510px;text-align:center;margin:18px auto 48px;color:var(--muted);font-size:12px;line-height:1.95}
+h2{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.04;text-align:center;margin:14px 0 0;color:var(--deep)}
+.kicker{text-align:center}.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:start}
+.memory{position:relative;margin:0;background:#fffaf5;padding:9px 9px 37px;box-shadow:0 12px 34px #5b41400d;cursor:zoom-in;transition:transform .5s ease,box-shadow .5s ease}
+.memory:hover{transform:translateY(-5px) rotate(0)!important;box-shadow:0 18px 40px #5b414018}
+.memory img{display:block;width:100%;height:100%;object-fit:cover;background:#ead8d2}
+.memory .caption{position:absolute;bottom:11px;left:12px;right:12px;text-align:center;font:italic 14px "Playfair Display";color:#8e6d70}
+.memory:nth-child(1){grid-column:1/8;aspect-ratio:1.42;transform:rotate(-1deg)}
+.memory:nth-child(2){grid-column:9/13;aspect-ratio:.68;margin-top:65px;transform:rotate(2deg)}
+.memory:nth-child(3){grid-column:2/6;aspect-ratio:.72;margin-top:8px;transform:rotate(-2deg)}
+.memory:nth-child(4){grid-column:7/13;aspect-ratio:1.2;margin-top:70px;transform:rotate(1deg)}
+.memory:nth-child(5){grid-column:1/7;aspect-ratio:1.12;margin-top:45px;transform:rotate(1.2deg)}
+.memory:nth-child(6){grid-column:8/12;aspect-ratio:.72;margin-top:0;transform:rotate(-2deg)}
+.memory:nth-child(7){grid-column:2/6;aspect-ratio:.75;margin-top:35px;transform:rotate(-1deg)}
+.memory:nth-child(8){grid-column:7/13;aspect-ratio:1.18;margin-top:75px;transform:rotate(1deg)}
+.memory:nth-child(9){grid-column:1/6;aspect-ratio:.75;margin-top:15px;transform:rotate(2deg)}
+.memory:nth-child(10){grid-column:7/13;aspect-ratio:1.15;margin-top:60px;transform:rotate(-1deg)}
+.memory:nth-child(11){grid-column:2/6;aspect-ratio:.72;margin-top:45px;transform:rotate(-2deg)}
+.memory:nth-child(12){grid-column:7/13;aspect-ratio:1.2;margin-top:0;transform:rotate(1deg)}
+.memory:nth-child(13){grid-column:1/7;aspect-ratio:1.15;margin-top:55px;transform:rotate(-1deg)}
+.memory:nth-child(14){grid-column:8/12;aspect-ratio:.72;margin-top:5px;transform:rotate(2deg)}
+.memory:nth-child(15){grid-column:2/6;aspect-ratio:.72;margin-top:45px;transform:rotate(-1deg)}
+.memory:nth-child(16){grid-column:7/13;aspect-ratio:1.18;margin-top:5px;transform:rotate(1deg)}
+.interlude{padding:120px 22px;text-align:center;background:#f1e2dd}
+.interlude .line{max-width:760px;margin:auto;font:italic clamp(2rem,5.5vw,4.4rem)/1.2 "Playfair Display";color:#805d63}
+.interlude small{display:block;margin-top:22px;color:#a17d80;font-size:9px;letter-spacing:.24em;text-transform:uppercase}
+.letter-section{background:#f7eee8}
+.letter{max-width:700px;margin:auto;background:#fffaf5;padding:clamp(30px,7vw,70px);box-shadow:0 22px 70px #78565a12;position:relative}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #ead9d2;pointer-events:none}
+.letter .top{text-align:center;color:#b17c82;letter-spacing:.24em;font-size:9px;text-transform:uppercase;margin-bottom:30px}
+.letter h2{text-align:left;font-size:clamp(2.2rem,4vw,3.2rem);margin:0 0 25px}
+.letter p{font:clamp(1.04rem,2vw,1.2rem)/1.95 "Playfair Display";color:#725b5b;white-space:pre-line}
+.sign{font:italic 1.5rem "Playfair Display";color:var(--rose);margin-top:30px}
+.final{min-height:78vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#f2dfdc,#fbf5ef 70%);padding:90px 22px}
+.final .big{font:500 clamp(3.5rem,11vw,8rem)/.95 "Playfair Display";letter-spacing:-.06em;color:var(--deep)}
+.final p{max-width:430px;margin:26px auto;color:var(--muted);font-size:12px;line-height:1.95}
+.footer{padding:25px;text-align:center;color:#aa9290;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}.reveal.visible{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;background:#21191bdc;z-index:50;display:none;place-items:center;padding:25px}.lightbox.open{display:grid}.lightbox img{max-width:min(92vw,900px);max-height:88vh;object-fit:contain;box-shadow:0 20px 70px #0005}.close{position:absolute;right:20px;top:16px;color:white;background:none;border:0;font-size:30px;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(5px)}}
+@media(max-width:650px){section{padding:82px 16px}.gallery{gap:12px}.memory{padding:6px 6px 30px}.memory .caption{font-size:11px;bottom:9px}.memory:nth-child(1){grid-column:1/9}.memory:nth-child(2){grid-column:9/13;margin-top:45px}.memory:nth-child(3){grid-column:1/6}.memory:nth-child(4){grid-column:7/13;margin-top:35px}.memory:nth-child(5){grid-column:1/7;margin-top:25px}.memory:nth-child(6){grid-column:8/13}.memory:nth-child(7){grid-column:1/6;margin-top:25px}.memory:nth-child(8){grid-column:7/13;margin-top:40px}.memory:nth-child(9){grid-column:1/6}.memory:nth-child(10){grid-column:7/13;margin-top:35px}.memory:nth-child(11){grid-column:1/6}.memory:nth-child(12){grid-column:7/13;margin-top:30px}.memory:nth-child(13){grid-column:1/7;margin-top:25px}.memory:nth-child(14){grid-column:8/13}.memory:nth-child(15){grid-column:1/6}.memory:nth-child(16){grid-column:7/13;margin-top:20px}.music{right:10px;top:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<audio id="soundtrack" src="music.mp3" loop preload="none"></audio>
+<button class="music" id="musicToggle" aria-label="Play background music">♫ <span id="musicLabel">play our song</span></button>
+<main>
+<header class="hero">
+<div class="orbit"></div>
+<div class="hero-inner">
+<div class="eyebrow">a little film for the new year · 2027</div>
+<h1>Somehow,<br><em>it's still you.</em></h1>
+<p>Out of all the moments this year could have given me, I'm glad some of them had you in them.</p>
+<a class="cta" href="#memories">come, let's rewind <span>↓</span></a>
+</div>
+</header>
+<section id="memories">
+<div class="wrap">
+<div class="kicker reveal">little pieces of us</div>
+<h2 class="reveal">The moments<br><em>I'd keep.</em></h2>
+<p class="intro reveal">Some are big, some are silly, some are just ordinary days. Somehow, they all became worth remembering.</p>
+<div class="gallery">
+<figure class="memory reveal"><img src="photo-01.jpg" alt="A memory together" loading="lazy"><figcaption class="caption">a frame worth keeping</figcaption></figure>
+<figure class="memory reveal"><img src="photo-02.jpg" alt="A close moment together" loading="lazy"><figcaption class="caption">right here, with you</figcaption></figure>
+<figure class="memory reveal"><img src="photo-03.jpg" alt="A night out together" loading="lazy"><figcaption class="caption">one of those evenings</figcaption></figure>
+<figure class="memory reveal"><img src="photo-04.jpg" alt="A happy selfie together" loading="lazy"><figcaption class="caption">my favourite kind of chaos</figcaption></figure>
+<figure class="memory reveal"><img src="photo-05.jpg" alt="A close selfie together" loading="lazy"><figcaption class="caption">just us being us</figcaption></figure>
+<figure class="memory reveal"><img src="photo-06.jpg" alt="A meal together" loading="lazy"><figcaption class="caption">little dates, big memories</figcaption></figure>
+<figure class="memory reveal"><img src="photo-07.jpg" alt="A moment together at a cafe" loading="lazy"><figcaption class="caption">a soft little afternoon</figcaption></figure>
+<figure class="memory reveal"><img src="photo-08.jpg" alt="A playful moment together" loading="lazy"><figcaption class="caption">the silly ones count too</figcaption></figure>
+<figure class="memory reveal"><img src="photo-09.jpg" alt="A close moment together" loading="lazy"><figcaption class="caption">closer to my favourite person</figcaption></figure>
+<figure class="memory reveal"><img src="photo-10.jpg" alt="A relaxed moment together" loading="lazy"><figcaption class="caption">a place in my memories</figcaption></figure>
+<figure class="memory reveal"><img src="photo-11.jpg" alt="A portrait" loading="lazy"><figcaption class="caption">you, in your own little scene</figcaption></figure>
+<figure class="memory reveal"><img src="photo-12.jpg" alt="A playful selfie together" loading="lazy"><figcaption class="caption">the smiles say enough</figcaption></figure>
+<figure class="memory reveal"><img src="photo-13.jpg" alt="A tender moment together" loading="lazy"><figcaption class="caption">a moment I'd pause</figcaption></figure>
+<figure class="memory reveal"><img src="photo-14.jpg" alt="A selfie outdoors" loading="lazy"><figcaption class="caption">somewhere in the green</figcaption></figure>
+<figure class="memory reveal"><img src="photo-15.jpg" alt="A kiss by the water" loading="lazy"><figcaption class="caption">a little more than a memory</figcaption></figure>
+<figure class="memory reveal"><img src="photo-16.jpg" alt="A selfie under the trees" loading="lazy"><figcaption class="caption">and still, my favourite view</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="interlude"><div class="reveal"><div class="line">“If I could pause a few moments, some would be with you.”</div><small>one thought, in the middle of everything</small></div></section>
+<section class="letter-section">
+<article class="letter reveal">
+<div class="top">a note, just for you</div>
+<h2>Before the year turns…</h2>
+<p>Hey you,
+
+I don't think I need a special occasion to tell you how much you mean to me, but a new year feels like a good excuse to slow down and say it anyway.
+
+Thank you for being part of my days — for the laughs, the random moments, the little adventures, and even the ordinary bits that somehow feel a little better with you around.
+
+I hope the year ahead is kind to you. I hope you get closer to everything you're working towards, find new reasons to smile, and never forget how loved and appreciated you are.
+
+I can't predict every little thing the next year will bring. But I know I'd love to keep collecting moments with you — the loud, silly ones and the quiet ones too.
+
+Here's to more memories, more laughter, and another year of us.</p>
+<div class="sign">With all my love ♡</div>
+</article>
+</section>
+<section class="final"><div class="reveal"><div class="kicker">the next chapter starts now</div><div class="big">Hello,<br><em>2027.</em></div><p>May the year ahead bring you softness on hard days, excitement in new beginnings, and a hundred little reasons to be happy.</p><div class="serif" style="font-style:italic;color:var(--rose);font-size:1.4rem">Happy New Year, my love.</div></div></section>
+</main>
+<footer class="footer">made with love · just for you</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph preview"><button class="close" id="closeLightbox" aria-label="Close">×</button><img id="lightboxImage" alt="Expanded memory"></div>
+<script>
+const audio=document.getElementById('soundtrack'),toggle=document.getElementById('musicToggle'),label=document.getElementById('musicLabel');
+let playing=false;
+toggle.addEventListener('click',async()=>{if(!playing){try{await audio.play();playing=true;label.textContent='pause music';}catch(e){label.textContent='tap to retry';}}else{audio.pause();playing=false;label.textContent='play our song';}});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const box=document.getElementById('lightbox'),big=document.getElementById('lightboxImage');
+document.querySelectorAll('.memory img').forEach(img=>img.addEventListener('click',()=>{big.src=img.src;box.classList.add('open');}));
+function closeBox(){box.classList.remove('open');big.removeAttribute('src');}
+document.getElementById('closeLightbox').addEventListener('click',closeBox);
+box.addEventListener('click',e=>{if(e.target===box)closeBox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox();});
+</script>
+</body>
+</html>
